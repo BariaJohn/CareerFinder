@@ -1,0 +1,348 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --brand-50: #f5f3ff;
+  --brand-100: #ede9fe;
+  --brand-200: #ddd6fe;
+  --brand-300: #c4b5fd;
+  --brand-400: #a78bfa;
+  --brand-500: #8b5cf6;
+  --brand-600: #7c3aed;
+  --brand-700: #6d28d9;
+  --indigo-700: #4338ca;
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  --slate-950: #020617;
+  --emerald-50: #ecfdf5;
+  --emerald-200: #a7f3d0;
+  --emerald-600: #059669;
+  --emerald-700: #047857;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--slate-50);
+  color: var(--slate-900);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+/* Floating Nav button hidden when not in mobile */
+.floating-nav-widget {
+  display: none;
+}
+
+/* Sticky Full-Width Header (Matches CareerFinder Navigation) */
+header {
+  width: 100%;
+  background: linear-gradient(to right, var(--brand-700), var(--brand-600), var(--indigo-700));
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+  flex-shrink: 0;
+  z-index: 40;
+  position: relative;
+}
+
+.header-inner {
+  width: 100%;
+  height: 72px;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 24px;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.brand-icon-box {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.brand-text {
+  font-size: 22px;
+  letter-spacing: -0.025em;
+}
+
+.brand-career {
+  color: var(--slate-950);
+  font-weight: 900;
+}
+
+.brand-finder {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 6px 2px;
+  transition: color 0.15s ease;
+}
+
+.nav-link:hover {
+  color: #ffffff;
+}
+
+.nav-link.active {
+  color: #ffffff;
+  font-weight: 700;
+  border-bottom: 2px solid #ffffff;
+}
+
+.header-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  color: var(--brand-700);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  white-space: nowrap;
+}
+
+.header-cta-btn:hover {
+  background: var(--brand-50);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.mobile-menu-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 24px 18px;
+  background: var(--brand-700);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.mobile-nav.open {
+  display: flex;
+}
+
+.mobile-nav-link {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.mobile-nav-link.active,
+.mobile-nav-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+/* Main Non-Scrollable Split Workspace */
+.workspace {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+@media (max-width: 1080px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+    
+}
+
+@media (max-width: 767px) {
+  .header-inner {
+    padding: 0 18px;
+  }
+
+  /* Hide top nav links AND burger menu on mobile */
+  .header-nav,
+  .mobile-menu-btn,
+  .mobile-nav {
+    display: none !important;
+  }
+  
+  /* Draggable Floating Compass Widget */
+  .floating-nav-widget {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: fixed;
+    left: 16px;
+    bottom: 84px;
+    z-index: 9999;
+    touch-action: none;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+
+  /* Fades out after 3s of inactivity or outside tap */
+  .floating-nav-widget.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .floating-compass-btn {
+    width: 35px;
+    height: 35px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--brand-700), var(--indigo-700));
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 10px 25px rgba(109, 40, 217, 0.38);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    padding: 0;
+  }
+
+  .compass-icon-box {
+    pointer-events: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    transition: transform 0.2s ease;
+  }
+
+  .floating-compass-btn:active .compass-icon-box {
+    transform: scale(1.05);
+  }
+
+  /* Popup Navigation Menu */
+  .floating-nav-menu {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 0;
+    background: #ffffff;
+    border: 1px solid var(--slate-200);
+    border-radius: 16px;
+    padding: 8px;
+    min-width: 175px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+    z-index: 10000;
+  }
+
+  /* Flips BELOW the compass when near the top edge of the screen */
+  .floating-nav-menu.flip-down {
+    bottom: auto;
+    top: calc(100% + 10px);
+  }
+
+  /* Aligns to the RIGHT edge of the compass when near the right side of the screen */
+  .floating-nav-menu.align-right {
+    left: auto;
+    right: 0;
+  }
+
+  .floating-nav-widget.menu-open .floating-nav-menu {
+    display: flex;
+  }
+
+  .floating-menu-item {
+    background: transparent;
+    border: none;
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--slate-700);
+    cursor: pointer;
+  }
+
+  .floating-menu-item.active,
+  .floating-menu-item:hover {
+    background: var(--brand-50);
+    color: var(--brand-700);
+  }
+}

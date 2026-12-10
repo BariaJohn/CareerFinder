@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerFinder — Career Assessment</title>
+  <link rel="stylesheet" href="Career_Quiz.css">
+  <link rel="stylesheet" href="../Default/Style.css">
+</head>
+<body>
+  <!-- Non-Scrollable Split Presentation Workspace -->
+  <div class="workspace">
+
+    <!-- Left/Center Presentation Card Stage -->
+    <main class="stage-column">
+      <div id="card-stage" class="card-stage"></div>
+
+      <div id="nav-footer" class="nav-footer">
+        <button id="prev-btn" class="prev-btn" onclick="prevSlide()">← Previous</button>
+        <button id="next-btn" class="next-btn" onclick="nextSlide()">Next →</button>
+      </div>
+    </main>
+
+    <!-- Right Vertical Timeline Stepper -->
+    <aside class="stepper-sidebar">
+      <div>
+        <div class="stepper-top-row">
+          <span class="stepper-header">Assessment Progress</span>
+          <span id="card-badge" class="card-badge">Card 1 of 1</span>
+        </div>
+
+        <div id="stepper-container" class="timeline">
+          <div class="timeline-track"></div>
+          <div id="timeline-fill" class="timeline-fill"></div>
+
+          <div class="step-row active" data-step="0">
+            <div class="step-circle">✓</div>
+            <div>
+              <div class="step-title">YOUR HOBBIES</div>
+              <div class="step-meta">~ 1 MIN • Multi-select real interests</div>
+            </div>
+          </div>
+
+          <div class="step-row" data-step="1">
+            <div class="step-circle">✓</div>
+            <div>
+              <div class="step-title">ACTION LIKELINESS</div>
+              <div class="step-meta">~ 3 MINS • 3 tailored tasks per hobby</div>
+            </div>
+          </div>
+
+          <div class="step-row" data-step="2">
+            <div class="step-circle">✓</div>
+            <div>
+              <div class="step-title">PROBLEM SOLVING</div>
+              <div class="step-meta">~ 3 MINS • Real scenarios &amp; calculations</div>
+            </div>
+          </div>
+
+          <div class="step-row" data-step="3">
+            <div class="step-circle">✓</div>
+            <div>
+              <div class="step-title">CAREER MATCH</div>
+              <div class="step-meta">Role match &amp; achievement path</div>
+              <ul class="step-sublist">
+                <li>• Best-fit role &amp; specialty variations</li>
+                <li>• How to achieve the job step-by-step</li>
+                <li>• Core skills &amp; certifications</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overall-box">
+        <div class="overall-top">
+          <span>Overall Progress</span>
+          <span id="overall-percent">0%</span>
+        </div>
+        <div class="overall-bar-bg">
+          <div id="overall-bar-fill" class="overall-bar-fill"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="../Default/Nav.js"></script>
+  <script src="Quiz_Data.js"></script>
+  <script src="Career_Quiz.js"></script>
+</body>
+</html>
