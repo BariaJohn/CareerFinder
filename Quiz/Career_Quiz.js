@@ -112,6 +112,7 @@ function buildDeck() {
 
 function resetQuiz() {
   localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem('careerFinderAllScores');
   selectedHobbies.clear();
   currentSlideIndex = 0;
   answers = {};
@@ -119,9 +120,46 @@ function resetQuiz() {
   renderCurrentSlide();
 }
 
+function backToStart() {
+  currentSlideIndex = 0;
+  saveProgress();
+  renderCurrentSlide();
+}
+
 function toggleHobby(hobbyId) {
   if (selectedHobbies.has(hobbyId)) {
     selectedHobbies.delete(hobbyId);
+
+    // Clear saved answers for the unchecked hobby
+    Object.keys(answers).forEach((key) => {
+      if (key.startsWith(`likert-${hobbyId}-`) || key.startsWith(`problem-${hobbyId}-`)) {
+        delete answers[key];
+      }
+    });
+
+    // Clear saved career compatibility scores if all hobbies are unchecked
+    if (selectedHobbies.size === 0) {
+      localStorage.removeItem('careerFinderAllScores');
+    } else {
+      const hobby = hobbyCatalog.find(h => h.id === hobbyId);
+      if (hobby) {
+        try {
+          const savedScores = JSON.parse(localStorage.getItem('careerFinderAllScores'));
+          if (savedScores && savedScores.scores) {
+            delete savedScores.scores[hobby.careerKey];
+            if (savedScores.topKey === hobby.careerKey) {
+              const remainingKeys = Object.keys(savedScores.scores);
+              savedScores.topKey = remainingKeys.sort(
+                (a, b) => savedScores.scores[b] - savedScores.scores[a]
+              )[0] || null;
+            }
+            localStorage.setItem('careerFinderAllScores', JSON.stringify(savedScores));
+          }
+        } catch (e) {
+          localStorage.removeItem('careerFinderAllScores');
+        }
+      }
+    }
   } else {
     selectedHobbies.add(hobbyId);
   }
@@ -249,9 +287,11 @@ function calculateMatch() {
 
   return {
     primary: careerProfiles[topEntry.key],
+    topKey: topEntry.key,
     runnerUp: runnerUpEntry ? careerProfiles[runnerUpEntry.key] : null,
     matchScore: topEntry.pct,
-    runnerUpScore: runnerUpEntry ? runnerUpEntry.pct : null
+    runnerUpScore: runnerUpEntry ? runnerUpEntry.pct : null,
+    allSorted: sorted
   };
 }
 
@@ -375,18 +415,15 @@ function renderCurrentSlide() {
     const result = calculateMatch();
 
     const allScores = {};
-    Object.keys(careerProfiles).forEach((k) => {
-      const h = hobbyCatalog.find(item => item.careerKey === k);
-      allScores[k] = {
-        isTop: careerProfiles[k].title === result.primary.title,
-        pct: careerProfiles[k].title === result.primary.title ? result.matchScore : null
-      };
+    result.allSorted.forEach(entry => {
+      allScores[entry.key] = entry.pct;
     });
-    localStorage.setItem('careerFinderLastResult', JSON.stringify({
-      topTitle: result.primary.title,
-      topScore: result.matchScore
+
+    localStorage.setItem('careerFinderAllScores', JSON.stringify({
+      topKey: result.topKey,
+      scores: allScores
     }));
-    
+
     stage.innerHTML = `
       <div class="presentation-card result-card">
         <div class="result-header">
@@ -439,7 +476,7 @@ function renderCurrentSlide() {
                 : 'None'
             }</strong>
           </span>
-          <button type="button" class="retake-link" onclick="resetQuiz()">↻ Retake with different hobbies</button>
+          <button type="button" class="retake-link" onclick="backToStart()">↻ Retake with different hobbies</button>
         </div>
 
       </div>
