@@ -1,6 +1,4 @@
-// CareerFinder — Unified Content & Scoring Database (quiz-data.js)
-// Every point value stored here is added/subtracted directly in app.js with zero conversion.
-
+// CareerFinder — Unified Content & Scoring Database
 const likertLabels = [
   { score: 1, label: 'Hate it', points: -2 },
   { score: 2, label: 'Dislike it', points: -1 },
