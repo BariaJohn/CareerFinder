@@ -1,3 +1,35 @@
+const STORAGE_KEY = 'careerFinderProgress';
+
+function saveProgress() {
+  const state = {
+    selectedHobbies: Array.from(selectedHobbies),
+    currentSlideIndex,
+    answers,
+    slides
+  };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function loadProgress() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (!saved) return false;
+
+  try {
+    const state = JSON.parse(saved);
+    selectedHobbies = new Set(state.selectedHobbies || []);
+    answers = state.answers || {};
+    slides = state.slides || [];
+    currentSlideIndex = state.currentSlideIndex || 0;
+
+    if (slides.length > 0 && currentSlideIndex < slides.length) {
+      return true;
+    }
+  } catch (e) {
+    localStorage.removeItem(STORAGE_KEY);
+  }
+  return false;
+}
+
 let selectedHobbies = new Set();
 let slides = [];
 let currentSlideIndex = 0;
@@ -79,6 +111,7 @@ function buildDeck() {
 }
 
 function resetQuiz() {
+  localStorage.removeItem(STORAGE_KEY);
   selectedHobbies.clear();
   currentSlideIndex = 0;
   answers = {};
@@ -93,22 +126,26 @@ function toggleHobby(hobbyId) {
     selectedHobbies.add(hobbyId);
   }
   buildDeck();
+  saveProgress();
   renderCurrentSlide();
 }
 
 function selectLikert(slideId, score) {
   answers[slideId] = score;
+  saveProgress();
   renderCurrentSlide();
 }
 
 function selectProblemOption(slideId, optIdx) {
   answers[slideId] = optIdx;
+  saveProgress();
   renderCurrentSlide();
 }
 
 function nextSlide() {
   if (currentSlideIndex < slides.length - 1) {
     currentSlideIndex++;
+    saveProgress();
     renderCurrentSlide();
   }
 }
@@ -116,6 +153,7 @@ function nextSlide() {
 function prevSlide() {
   if (currentSlideIndex > 0) {
     currentSlideIndex--;
+    saveProgress();
     renderCurrentSlide();
   }
 }
@@ -428,4 +466,8 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-resetQuiz();
+if (loadProgress()) {
+  renderCurrentSlide();
+} else {
+  resetQuiz();
+}
